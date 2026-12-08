@@ -1,12 +1,13 @@
 import crypto from 'node:crypto';
+import { platformUrl } from '../app-urls.mjs';
 
 const TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days (2026-10-02 follow-up, was 24h)
 
-const REI40_APP_URL = process.env.REI40_APP_URL || 'http://localhost:4300';
-const BIGFIVE_APP_URL = process.env.BIGFIVE_APP_URL || 'http://localhost:4301';
-const NASA_TLX_APP_URL = process.env.NASA_TLX_APP_URL || 'http://localhost:4201';
-const TASK_APP_URL = process.env.TASK_APP_URL || 'http://localhost:4304';
-const DEMOGRAPHIC_APP_URL = process.env.DEMOGRAPHIC_APP_URL || 'http://localhost:4305';
+const REI40_APP_URL = platformUrl('REI40_APP_URL');
+const BIGFIVE_APP_URL = platformUrl('BIGFIVE_APP_URL');
+const NASA_TLX_APP_URL = platformUrl('NASA_TLX_APP_URL');
+const TASK_APP_URL = platformUrl('TASK_APP_URL');
+const DEMOGRAPHIC_APP_URL = platformUrl('DEMOGRAPHIC_APP_URL');
 
 function generateToken() {
   return crypto.randomBytes(24).toString('base64url');
